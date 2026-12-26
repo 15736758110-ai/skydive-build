@@ -6,35 +6,35 @@ struct SequencePanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Two-step result: 0 to 7 to 77").font(.headline)
-            Text("Sequence: \(model.sequence.status)").font(.callout)
+            Text("两步结果：0 → 7 → 77").font(.headline)
+            Text("序列：\(ZhTerms.sequenceStage(model.sequence.status))").font(.callout)
             if let reason = model.sequence.stopReason {
-                Text("Stopped: \(reason)").foregroundStyle(.orange)
+                Text("已停止：\(ZhTerms.stopReason(reason))").foregroundStyle(.orange)
             }
-            Text("Two fixed taps with acknowledged delivery and a fresh screen between them. You verify the numbers; no OCR or reference matching is used.").font(.caption)
+            Text("两次固定点击，中间要求投递被确认并取到新画面。数字由你确认；这里不做 OCR，也不比对参考图。").font(.caption)
             ForEach(model.sequence.actions, id: \.step) { action in
                 HStack {
                     Image(systemName: action.commandAccepted ? "checkmark.circle.fill" : "circle")
-                    Text("Tap \(action.step): \(action.commandAccepted ? "accepted" : action.commandAttempted ? "attempted" : "not attempted")")
+                    Text("第 \(action.step) 次点击：\(action.commandAccepted ? "已接受" : action.commandAttempted ? "已尝试" : "未尝试")")
                     if let seconds = action.commandBackgroundSeconds {
-                        Text("\(seconds, specifier: "%.2f") s").monospacedDigit()
+                        Text("\(seconds, specifier: "%.2f") 秒").monospacedDigit()
                     }
                 }.font(.callout)
             }
             if let intermediate = model.sequenceIntermediate {
-                Text("Screenshot between taps - check for 7").font(.subheadline.bold())
+                Text("两次点击之间的截图 — 检查是否为 7").font(.subheadline.bold())
                 Image(uiImage: UIImage(cgImage: intermediate.image))
                     .resizable().scaledToFit().frame(maxHeight: 240).privacySensitive()
             }
             if let result = model.sequenceResult {
-                Text("After the second tap - check for 77").font(.subheadline.bold())
+                Text("第二次点击后 — 检查是否为 77").font(.subheadline.bold())
                 Image(uiImage: UIImage(cgImage: result.image))
                     .resizable().scaledToFit().frame(maxHeight: 300).privacySensitive()
-                Button("I observed 0, then 7, then 77", action: model.confirmSequenceResult)
+                Button("我看到的是 0，然后 7，然后 77", action: model.confirmSequenceResult)
                     .buttonStyle(.borderedProminent)
                 Text(model.sequence.userConfirmedZeroSevenSeventySeven
-                     ? "Your confirmation is recorded. Send View report."
-                     : "Confirm only if that sequence happened. A changed image alone does not prove 77.")
+                     ? "你的确认已记录，可打开「查看报告」。"
+                     : "只有确实出现了这个序列才确认。画面变化本身不能证明到了 77。")
                     .font(.caption)
             }
         }

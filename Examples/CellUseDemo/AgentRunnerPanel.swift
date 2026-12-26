@@ -5,33 +5,33 @@ struct AgentRunnerPanel: View {
     let run: OnDeviceAgentRun
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Agent runner: \(run.demo)").font(.headline)
-            Text("Status: \(run.report.runner.status.rawValue)")
-            Text("Execution: \(run.report.executionMode) · first decision after \(run.report.minimumBackgroundSeconds, specifier: "%.0f") seconds")
+            Text("智能体执行器：\(run.demo)").font(.headline)
+            Text("状态：\(run.report.runner.status.displayName)")
+            Text("执行方式：\(ZhTerms.executionMode(run.report.executionMode)) · 首次判定在 \(run.report.minimumBackgroundSeconds, specifier: "%.0f") 秒后")
                 .font(.caption)
-            Text("Screens offered: \(run.report.runner.observations.count) · Inputs accepted: \(run.report.runner.acceptedInputCount) · Waits: \(run.report.runner.waitCount)")
+            Text("已提供画面：\(run.report.runner.observations.count) · 已接受输入：\(run.report.runner.acceptedInputCount) · 等待次数：\(run.report.runner.waitCount)")
                 .font(.caption)
-            if let reason = run.report.runner.stopReason { Text("Stopped: \(reason)").foregroundStyle(.orange) }
-            Text("The scripted client exercises the runtime. Inspect the result yourself; it does not interpret screenshots.")
+            if let reason = run.report.runner.stopReason { Text("已停止：\(ZhTerms.stopReason(reason))").foregroundStyle(.orange) }
+            Text("脚本客户端只用来跑通运行时，结果需你自行查看；它不会解析截图。")
                 .font(.caption)
             if run.demo == "calculator", let image = run.intermediateImage {
-                Text("After the first tap - check for 7")
+                Text("第一次点击后 — 检查是否为 7")
                 Image(uiImage: UIImage(cgImage: image.image))
                     .resizable().scaledToFit().frame(maxHeight: 240).privacySensitive()
             }
             if let image = run.finalImage {
-                Text(run.demo == "calculator" ? "After the second tap - check for 77" : "After input - inspect the resulting screen")
+                Text(run.demo == "calculator" ? "第二次点击后 — 检查是否为 77" : "输入后 — 查看结果画面")
                 Image(uiImage: UIImage(cgImage: image.image))
                     .resizable().scaledToFit().frame(maxHeight: 240).privacySensitive()
                 if run.demo == "calculator" {
-                    Button("I observed 0, then 7, then 77", action: run.confirmDemoResult)
+                    Button("我看到的是 0，然后 7，然后 77", action: run.confirmDemoResult)
                         .buttonStyle(.borderedProminent).disabled(run.report.runner.status != .completed)
                 } else {
-                    Button(run.demo == "swipe" ? "The Settings list scrolled" : "The draft contains the exact test text", action: run.confirmControlResult)
+                    Button(run.demo == "swipe" ? "设置列表已经滚动" : "草稿里包含完全一致的测试文字", action: run.confirmControlResult)
                         .buttonStyle(.borderedProminent).disabled(run.report.runner.status != .completed)
                 }
             }
-            if run.report.userConfirmedZeroSevenSeventySeven || run.report.userConfirmedControlResult { Text("Your confirmation is recorded. Send View report.").font(.caption) }
+            if run.report.userConfirmedZeroSevenSeventySeven || run.report.userConfirmedControlResult { Text("你的确认已记录，可打开「查看报告」。").font(.caption) }
         }
     }
 }

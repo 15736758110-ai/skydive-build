@@ -21,13 +21,13 @@ struct SkydiveAttributes: ActivityAttributes {
             switch self {
             case .ready: "Connecting"
             case .sharing: "Listening"
-            case .paused: "Sharing paused"
+            case .paused: "共享已暂停"
             case .feedback(let note):
                 switch note.kind {
-                case .reply: "Reply"
-                case .done: "Done"
+                case .reply: "回复"
+                case .done: "完成"
                 case .progress: "Working"
-                case .help: "Needs help"
+                case .help: "需要帮助"
                 }
             }
         }
