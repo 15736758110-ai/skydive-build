@@ -59,13 +59,13 @@ public enum TunnelError: Error, Equatable, Sendable, LocalizedError {
 
     public var errorDescription: String? {
         switch self {
-        case .invalidAddresses: "Use two distinct private IPv4 addresses without subnet suffixes."
-        case .invalidConfiguration: "The cell-use tunnel configuration is missing or incompatible."
-        case .operationInProgress: "A tunnel operation is already in progress."
-        case .configurationInUse: "Stop the tunnel before changing its addresses."
-        case .connectionTimedOut: "The cell-use tunnel did not connect in time."
-        case .connectionStopped: "The cell-use tunnel stopped before it connected."
-        case .packetWriteFailed: "The system could not receive a tunnel packet."
+        case .invalidAddresses: "请填两个不同的私有 IPv4 地址，不要带子网后缀。"
+        case .invalidConfiguration: "cell-use 隧道配置缺失或不兼容。"
+        case .operationInProgress: "已有隧道操作正在进行。"
+        case .configurationInUse: "请先停止隧道再修改地址。"
+        case .connectionTimedOut: "cell-use 隧道未能及时连接。"
+        case .connectionStopped: "cell-use 隧道在连接成功前就停止了。"
+        case .packetWriteFailed: "系统无法接收隧道数据包。"
         }
     }
 }
