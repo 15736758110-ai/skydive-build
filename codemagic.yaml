@@ -3,6 +3,13 @@ workflows:
     name: Skydive 汉化未签名包
     instance_type: mac_mini_m2
     max_build_duration: 90
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
     environment:
       xcode: 27.2
       vars:
@@ -24,5 +31,8 @@ workflows:
           set -e
           export PATH="$HOME/.cargo/bin:$PATH"
           bash Scripts/build-macos.sh
+      - name: 发布 IPA 直链（GitHub Release / 临时直传）
+        script: |
+          bash Scripts/publish-ipa.sh .build/cell-use-demo-unsigned.ipa
     artifacts:
       - .build/cell-use-demo-unsigned.ipa
