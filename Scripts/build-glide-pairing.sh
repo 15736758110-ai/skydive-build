@@ -95,6 +95,11 @@ async fn read_probe_frame(
 # The dependency in this build directory is the verified snapshot with the change above.
 p=Path('Scripts/build-protocol-xcframework.sh')
 s=p.read_text().replace('python3 "$REPOSITORY_ROOT/BuildSupport/bootstrap_idevice.py"','')
+# Allow the Xcode 26 image and target iOS 26 so the app can be built without the
+# Xcode 27 preview runner. Rust still builds against the installed iOS SDK.
+s=s.replace('readonly DEPLOYMENT_TARGET="27.0"','readonly DEPLOYMENT_TARGET="26.0"')
+s=s.replace("if ! rg -q '^Xcode 27(\\.|$)' <<<\"$xcode_version\"; then",
+            "if ! rg -q '^Xcode 2[67](\\.|$)' <<<\"$xcode_version\"; then")
 p.write_text(s)
 PY
 python3 ../../Scripts/enable-quick-launch.py
